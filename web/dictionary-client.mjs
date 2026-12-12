@@ -1,6 +1,6 @@
 import { normalizeReading, createDictionary } from '../dictionary.mjs';
 import { bucketForReading } from '../reading-bucket.mjs';
-const pendingLabels = new Set(['classification-conflict']);
+import { reviewClassification } from './reviewed-classifications.mjs?v=20261212-review1';
 /**
  * manifestと必要な区画を遅延取得し、SHA-256・サイズ・版・同一originの参照先を検証する。
  * @param {object} options manifestUrl、任意のreleaseInfoUrl/fetchImpl/timeoutMs（本文取得を含む）。
@@ -104,7 +104,7 @@ export function createDictionaryClient({
           !Array.isArray(shard.review)
         )
           throw new Error('辞書の版が一致しません');
-        return { dictionary: createDictionary(shard.dataset), review: shard.review };
+        return { dictionary: createDictionary(shard.dataset), review: shard.review, hash };
       })();
       cache.set(cacheKey, promise);
       promise.catch(() => {
@@ -124,11 +124,10 @@ export function createDictionaryClient({
         const shard = await load(await bucketForReading(reading), m, revalidate, manifestBase);
         const result = shard.dictionary.lookup(reading),
           review = shard.review.filter((x) => x.reading === reading),
-          candidates = result.candidates;
+          candidates = result.candidates.map((c) => reviewClassification(c, shard.hash));
         const status = candidates.some((c) => c.eligible)
           ? 'eligible'
-          : review.length ||
-              candidates.some((c) => c.labels.some((label) => pendingLabels.has(label)))
+          : review.length || candidates.some((c) => c.labels.includes('classification-conflict'))
             ? 'pending'
             : candidates.length
               ? 'ineligible'

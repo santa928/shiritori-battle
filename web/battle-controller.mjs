@@ -1,5 +1,19 @@
 import { inspectDraft, applyAccepted } from './battle-rules.mjs?v=20261006-maintainability1';
 
+// 全候補に共通する理由だけを伝える。別の語義の理由で一括して断らない。
+function rejectionFeedback({ status, candidates = [], review = [] }) {
+  if (status === 'pending') return review.length ? 'pending-reading' : 'pending-classification';
+  if (status === 'invalid-reading') return status;
+  if (status !== 'ineligible') return 'unconfirmed';
+  if (candidates.length) {
+    for (const label of ['person', 'abbreviation', 'proper-name'])
+      if (candidates.every((c) => c.labels?.includes(label))) return label;
+    for (const reason of ['part-of-speech', 'missing-definition', 'excluded-label'])
+      if (candidates.every((c) => c.reasons?.includes(reason))) return reason;
+  }
+  return 'ineligible';
+}
+
 /**
  * 対戦の状態遷移と残り時間を管理する。確認中・通信エラー中は時間を止める。
  * @param {object} options gameは初期状態、client.searchは辞書検索、nowは単調増加のミリ秒時計、onStateはスナップショット通知先。
@@ -93,11 +107,7 @@ export function createBattleController({
       } else {
         game.phase = 'typing';
         lastTime = now();
-        feedback = ['ineligible', 'pending', 'unconfirmed', 'invalid-reading'].includes(
-          result.status,
-        )
-          ? result.status
-          : 'unconfirmed';
+        feedback = rejectionFeedback(result);
       }
     } catch {
       if (!active || token !== sequence) return;
@@ -145,7 +155,8 @@ export function createBattleController({
   }
   function resign() {
     if (!active || !['typing', 'checking', 'error'].includes(game.phase)) return;
-    finish('resigned');
+    sync();
+    if (game.phase !== 'finished') finish('resigned');
     emit();
   }
   function tick() {

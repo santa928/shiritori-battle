@@ -109,16 +109,24 @@ test('DOM match flow uses tile keys, opponent disclosure preserves input, succes
   assert.equal(root.querySelector('[data-kana=る]').disabled, false);
   root.querySelector('[data-kana=る]').click();
   root.querySelector('[data-action=submit]').click();
+  root.querySelector('[data-action=resign]').click();
+  assert.ok(root.querySelector('[data-action=confirm-resign]'));
+  assert.equal(root.querySelector('[data-opponent]').open, true);
   await new Promise((r) => setTimeout(r, 0));
   assert.match(root.textContent, /蛙/);
   root.querySelector('[data-action=next]').click();
   root.querySelector('[data-action=ready]').click();
   assert.equal(root.querySelector('[data-draft]').textContent, 'る');
+  assert.equal(root.querySelector('[data-action=confirm-resign]'), null);
+  assert.equal(root.querySelector('[data-opponent]').open, false);
   assert.deepEqual(
     [...root.querySelectorAll('.opponent-letters .spent')].map((cell) => cell.textContent).sort(),
     ['え', 'る'],
   );
+  // 前の手番で予約された toggle が遅れて届いても、相手の画面には反映しない。
+  details.dispatchEvent(new document.defaultView.Event('toggle'));
   root.querySelector('[data-action=resign]').click();
+  assert.equal(root.querySelector('[data-opponent]').open, false);
   assert.ok(root.querySelector('[data-action=confirm-resign]'));
   root.querySelector('[data-action=confirm-resign]').click();
   assert.match(root.textContent, /プレイヤー1の勝ち/);

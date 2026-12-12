@@ -26,9 +26,9 @@ export function reasonText(code) {
       'part-of-speech': '対象外の品詞です',
       'excluded-label': '対象外の分類・語形です',
       'missing-definition': '日本語の意味を確認できません',
-      'ambiguous-reading': '読みと意味の対応を確認中',
-      'classification-conflict': '分類の対応を確認中',
-      'unresolved-reference': '参照先の意味を確認中',
+      'ambiguous-reading': '読みと意味の対応が未確定です',
+      'classification-conflict': '分類が未確定です',
+      'unresolved-reference': '参照先の意味が未確定です',
     }[code] ?? '要確認'
   );
 }
@@ -141,7 +141,7 @@ export function mountDictionaryApp(root, { client }) {
         const row = element('div', undefined, 'candidate-top');
         const primary = group.spelling;
         const noun = element('h3', primary);
-        const pending = c.labels.some((x) => ['classification-conflict'].includes(x));
+        const pending = c.labels.includes('classification-conflict');
         row.append(
           noun,
           element(
@@ -165,6 +165,13 @@ export function mountDictionaryApp(root, { client }) {
           ? group.definitions.slice(0, 1)
           : group.definitions)
           article.append(element('p', definition, 'definition'));
+        if (
+          c.eligible &&
+          c.classificationEvidence?.some((e) => e.field === 'reviewed-classification')
+        )
+          article.append(
+            element('p', 'この意味は普通名詞として採用しています。', 'candidate-meta'),
+          );
         if (!c.eligible) {
           const reasons = c.reasons.map(reasonText);
           const tagged = c.labels.filter((x) => labelNames[x]).map((x) => labelNames[x]);
@@ -199,17 +206,28 @@ export function mountDictionaryApp(root, { client }) {
     }
     if (result.review.length) {
       const section = element('section', undefined, 'review-notice');
-      section.append(element('h2', '確認中の読み候補'));
+      section.append(element('h2', '保留中の読み候補'));
+      const accepted = new Set(
+        result.candidates.filter((c) => c.eligible).flatMap((c) => c.spellings),
+      );
       for (const item of result.review) {
         const p = element('p');
         p.append(
           element('strong', item.spelling + ' '),
-          element('span', reasonText(item.reason) + ' '),
+          element(
+            'span',
+            accepted.has(item.spelling)
+              ? '採用可の意味もあります。未確定のものだけ保留です。 '
+              : reasonText(item.reason) + ' ',
+          ),
           link('出典 ↗', item.sourceUrl),
         );
         section.append(p);
       }
-      section.append(element('p', '候補の読みと意味の対応は、まだ確定していません。', 'caveat'));
+      if (accepted.size)
+        section.append(
+          element('p', '保留の候補があっても、採用可の意味が一つあれば使えます。', 'caveat'),
+        );
       resultArea.append(section);
     }
     const attribution = element('details', undefined, 'attribution');

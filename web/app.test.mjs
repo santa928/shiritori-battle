@@ -70,3 +70,45 @@ test('only web source links and safe reason copy are accepted', () => {
   assert.equal(reasonText('unknown'), '要確認');
   assert.match(reasonText('part-of-speech'), /品詞/);
 });
+
+test('review notice distinguishes matching accepted aliases from unrelated homophones', async () => {
+  const { parseHTML } = await import('linkedom');
+  const { mountDictionaryApp } = await import('./app.mjs');
+  const { document } = parseHTML(
+    '<html><body><form><input><button type="submit"></button></form><div id="results"></div><p id="feedback"></p></body></html>',
+  );
+  const client = {
+    search: async (reading) => ({
+      reading,
+      status: 'eligible',
+      version: 'test',
+      candidates: [
+        {
+          spellings: ['かな', '仮名'],
+          labels: [],
+          pos: ['noun'],
+          eligible: true,
+          definitions: [],
+          sourceUrl: 'https://example.invalid/kana',
+        },
+      ],
+      review: ['仮名', '別項'].map((spelling) => ({
+        spelling,
+        reason: 'ambiguous-reading',
+        sourceUrl: 'https://example.invalid/' + spelling,
+      })),
+    }),
+  };
+  const app = mountDictionaryApp(document.body, { client });
+  document.querySelector('input').value = 'かな';
+  document
+    .querySelector('form')
+    .dispatchEvent(new document.defaultView.Event('submit', { cancelable: true }));
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const rows = document.querySelectorAll('.review-notice p');
+  assert.match(rows[0].textContent, /仮名.*採用可/);
+  assert.match(rows[1].textContent, /別項.*未確定/);
+  assert.doesNotMatch(rows[1].textContent, /採用可/);
+  assert.equal(document.querySelectorAll('.review-notice a').length, 2);
+  app.destroy();
+});

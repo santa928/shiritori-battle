@@ -1,6 +1,6 @@
-import { mountDictionaryApp } from './app.mjs?v=20261006-maintainability1';
-import { mountBattleApp } from './battle-app.mjs?v=20261007-gojuon1';
-import { createDictionaryClient } from './dictionary-client.mjs?v=20261006-maintainability1';
+import { mountDictionaryApp } from './app.mjs?v=20261212-review1';
+import { mountBattleApp } from './battle-app.mjs?v=20261212-review1';
+import { createDictionaryClient } from './dictionary-client.mjs?v=20261212-review1';
 
 /**
  * ページの起動・モード切替を担当する。両画面は独立した辞書クライアントを使う。

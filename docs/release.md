@@ -13,11 +13,11 @@ docker compose run --rm dev npm run verify
 
 ## 元データがない環境での再包装
 
-変更前の検証済みソース・配布物を独立したディレクトリへ保存します。ソースhash検証は変更前のソースで行う必要があります。以下の基準は現行公開済みmain `6a21b1643ab7ee06260a957b59f70f1583520eb8` です。最新remoteが変わった場合は、確認した公開済みrefへ読み替えます。新規出力先を使い、作業checkoutや既存の退避先を上書きしません。
+変更前の検証済みソース・配布物を独立したディレクトリへ保存します。ソースhash検証は変更前のソースで行う必要があります。以下の基準は検証済みの `8b52b8a7a01e9288413daf84621d7d45f782d05e` です。最新remoteが変わった場合は、確認した公開済みrefへ読み替えます。新規出力先を使い、作業checkoutや既存の退避先を上書きしません。
 
 ```sh
 mkdir -p dist/base-repo
-git archive 6a21b1643ab7ee06260a957b59f70f1583520eb8 | tar -x -C dist/base-repo
+git archive 8b52b8a7a01e9288413daf84621d7d45f782d05e | tar -x -C dist/base-repo
 docker compose run --rm dev node dist/base-repo/verify-site.mjs --assemble dist/base.zip
 docker compose run --rm dev python3 -m zipfile -e dist/base.zip dist/base-site
 docker compose run --rm dev node dist/base-repo/verify-site.mjs dist/base-site
@@ -26,9 +26,9 @@ docker compose run --rm dev node dist/base-repo/verify-site.mjs dist/base-site
 旧2版も公開済み成果物から取得できます。現行版に同梱した旧版は自動継承されないため、それぞれの公開manifestを明示します。
 
 ```sh
-mkdir -p dist/old-f667 dist/old-74cb
+mkdir -p dist/old-f667 dist/old-8e50
 git archive 6bacea4 publish | tar -x -C dist/old-f667
-git archive 4a94cf5 publish | tar -x -C dist/old-74cb
+git archive 6a21b16 publish | tar -x -C dist/old-8e50
 ```
 
 展開前に分割パートまたは従来の単一ZIPを検証します。以下は現行の `readPublishedArchive` を使い、ZIP全体とパートの順序・サイズ・SHA-256を検証した結果だけを書き出します。
@@ -37,22 +37,22 @@ git archive 4a94cf5 publish | tar -x -C dist/old-74cb
 docker compose run --rm dev node --input-type=module -e '
 import { readFile, writeFile } from "node:fs/promises";
 import { readPublishedArchive } from "./build-web.mjs";
-for (const dir of ["dist/old-f667", "dist/old-74cb"]) {
+for (const dir of ["dist/old-f667", "dist/old-8e50"]) {
   const manifest = JSON.parse(await readFile(dir + "/publish/site-manifest.json"));
   await writeFile(dir + "/verified.zip", await readPublishedArchive(dir + "/publish", manifest), { flag: "wx" });
 }
 '
 docker compose run --rm dev python3 -m zipfile -e dist/old-f667/verified.zip dist/old-f667/site
-docker compose run --rm dev python3 -m zipfile -e dist/old-74cb/verified.zip dist/old-74cb/site
+docker compose run --rm dev python3 -m zipfile -e dist/old-8e50/verified.zip dist/old-8e50/site
 ```
 
-現行の辞書 `v1-8e50511dc3c936bd` と明示した旧版 `v1-f667664edefe998d`、`v1-74cbc1f057467d8b` を再利用してUIだけを構築します。
+現行の辞書 `v1-b27dd1cd911051ef` と明示した旧版 `v1-f667664edefe998d`、`v1-8e50511dc3c936bd` を再利用してUIだけを構築します。
 
 ```sh
 docker compose run --rm dev npm run build:web -- \
   --reuse-published dist/base-site dist/base-repo/publish/site-manifest.json dist/web \
   --retain-published dist/old-f667/site dist/old-f667/publish/site-manifest.json \
-  --retain-published dist/old-74cb/site dist/old-74cb/publish/site-manifest.json
+  --retain-published dist/old-8e50/site dist/old-8e50/publish/site-manifest.json
 docker compose run --rm dev npm run package:site -- dist/web
 docker compose run --rm dev npm run verify:site -- dist/web
 ```

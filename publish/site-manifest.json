@@ -11,29 +11,30 @@
     "build.mjs": "4ddb735e3b3ed079e449bc72433421f7f3f25b1df288fdec935d6a5c674883e5",
     "source.json": "47575c69a358558ba070eecaed28f5d726145d0a652d7e4b6fbe97d288cfef4b",
     "supplement.json": "2951ebd5ddb2660b7f204b3df45183be106843e303bd0bfb6bd23f116e80f0b0",
-    "scripts/release-assets.json": "3ac9c8d2646238d74cf07915070131b64e7fc493ce36e483e2a75c5d3ad720ba",
+    "scripts/release-assets.json": "457ea7960ef9788f45f45c104bd64c92e86aee7ef511a2225550d1eb8d8fbfb0",
     "scripts/release-assets.mjs": "54e4c05701d4d67ba5433102225960496e205904776c75c1e77a88e99f89c5bc",
-    "web/index.html": "307f8664e589844615cdaa3bbc12834a98774fbf1e2ce4a2944a12b187cd0601",
-    "web/bootstrap.mjs": "c59bcd8f2b3c878e582e5f691de7bf099fed7970d887ae8b075d558289d4e863",
-    "web/app.mjs": "11d2185d22ce58877a16411e7cca873a9a397dde4cfabe0804e3c5ed4973e1d3",
+    "web/index.html": "29f3d090977b5d42f5cf018e0df5a8e58a29060ecf8b9f7325e41b2136172cd7",
+    "web/bootstrap.mjs": "9ee6755ac2e4ee7d9abb77fd05ba41b5aae3643d30af37e6a53287d6f888ab1a",
+    "web/app.mjs": "eb186694edd7d302874a971edff61605463f45b9aeb4a7c953f1bc60f144a3f2",
     "web/search-controller.mjs": "48caa6b6c7d0375dbfc9297a366ea24cb9efcc8a7b4a517d691beb414a4d1e7c",
     "web/battle-rules.mjs": "260f8c3c47506c224c41df209ff4680f772a9fb00372478d3bc636fa1e897955",
-    "web/battle-controller.mjs": "633d727d09350a3e40a48579da29d77a710553665b2439b6b9773f35016a6563",
-    "web/battle-app.mjs": "293a5e1d73469ce2ab9bcd1bce2560a20733d4e61ce591795f245a841436492e",
+    "web/battle-controller.mjs": "5ec7d37894c8b38c826a60d04a7a1b7e0e30eeda8e32d12c47bf3909deeebd37",
+    "web/battle-app.mjs": "8ecb86c97ddbf5ba058234aba29ffec9dacef867ecb4e26808b40575bce67e5d",
     "web/input/transform-kana.mjs": "1c579a438d1bf20b12f904034ed1ff316d3c4ccb9ebae2e5271bfd18d7cfd34c",
-    "web/ui/battle-view.mjs": "5e3e0a34200ece14b1c1431579ece0cca320a99fe424f4f54c90ea82c91f9b08",
+    "web/ui/battle-view.mjs": "bd8c5f1c5586b5f23855c0f2cb923079010540e9b65fc27618b009e166835e77",
     "web/ui/battle-feedback.mjs": "f6bd959fe66d700320f026ad4fc8e74243f0fd262ae9284ecff9512547b0737c",
     "web/ui/candidate-summary.mjs": "7ae377ed7001709f595b74808bf3ae0f061f64831c748c9b9df480474544e43c",
     "web/candidate-groups.mjs": "75a6a1f68bed9be66e89f15d212da326eca113a0c0e4bb09e80829cecb13368e",
     "web/meaning-equivalences.mjs": "c61da263799b244ae2491d0b2485c6ad40dd8f98309ea6a9e09a8bb0a2fc113e",
-    "web/dictionary-client.mjs": "3196c46ae0bc0fc9a007fd117bea473ce455008588a766218840a4ef0683eed4",
+    "web/dictionary-client.mjs": "9ef3a1ed1592f1f585bcaed5d1f0e9c751822ba24b3c43ab7806c777944844ca",
+    "web/reviewed-classifications.mjs": "d3cb311ca367b0c02d0151ae492018f1cdc5bc787fe9507ec8683f4ed5ae74af",
     "web/styles.css": "12cc66f46a13260d3c41813bb96535b879f650004cc05e881676bcf30bc06117",
     "package-site.py": "f81f9fd01ac2bb60cabe24ed17e17092b554b593ab2c86ea24052c852f81d55d"
   },
   "artifacts": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ATTRIBUTION.txt": "d115f4b99de26ca8d92635af5a4da50dda12e5ee3efdcd7e01b8fa86a5e7dd57",
-    "build-info.json": "baecd05173ae4205c502c81548ffed4e78ac6df87cddfb740b0fe4f4edcbff3c",
+    "build-info.json": "ed9031109951bb1ca5e3c5f7ff9367a55e7dd9857e8c8f2838401d4253cfe6e1",
     "data/v1-8e50511dc3c936bd/00.json": "6341476a342c260307a8216b0ce950beef6d4d0e0c2a28e8625362f2388bc8da",
     "data/v1-8e50511dc3c936bd/01.json": "be0221a8ddcb41867a02fc783d31bb224a3136c388337ac03927957557d21898",
     "data/v1-8e50511dc3c936bd/02.json": "7456e6782c056c973a820f2d4dcad12ebcc69413cb0faf3dafa7e0c20b328155",
@@ -806,21 +807,22 @@
     "data/v1-f667664edefe998d/ff.json": "911f16d5be3101232a9cb3c5ec42104cc50109eb32afb48e232ee47fc46ea382",
     "data/v1-f667664edefe998d/manifest.json": "8cfaef012ca2899ae2cc573d6bb60300a341c2cc71723bbb8de2b54dfbcd6124",
     "dictionary.mjs": "84081c11024a577589c5a452c15bcb43e57babd149825a7da91130523c77850a",
-    "index.html": "bfb01276450ee4dc464f4fbf5ebbf417fdd37b2f0aeeeb8395d2105d8eed76b6",
+    "index.html": "9e7c357baa04077f4ef994a7a399141699c6b091b0376500131262a052958d1d",
     "reading-bucket.mjs": "84fb58f8242bfb1febb98c9d772844f4cc7b864ae341af2b260a5104952461ba",
-    "web/app.mjs": "11d2185d22ce58877a16411e7cca873a9a397dde4cfabe0804e3c5ed4973e1d3",
-    "web/battle-app.mjs": "293a5e1d73469ce2ab9bcd1bce2560a20733d4e61ce591795f245a841436492e",
-    "web/battle-controller.mjs": "633d727d09350a3e40a48579da29d77a710553665b2439b6b9773f35016a6563",
+    "web/app.mjs": "eb186694edd7d302874a971edff61605463f45b9aeb4a7c953f1bc60f144a3f2",
+    "web/battle-app.mjs": "8ecb86c97ddbf5ba058234aba29ffec9dacef867ecb4e26808b40575bce67e5d",
+    "web/battle-controller.mjs": "5ec7d37894c8b38c826a60d04a7a1b7e0e30eeda8e32d12c47bf3909deeebd37",
     "web/battle-rules.mjs": "260f8c3c47506c224c41df209ff4680f772a9fb00372478d3bc636fa1e897955",
-    "web/bootstrap.mjs": "c59bcd8f2b3c878e582e5f691de7bf099fed7970d887ae8b075d558289d4e863",
+    "web/bootstrap.mjs": "9ee6755ac2e4ee7d9abb77fd05ba41b5aae3643d30af37e6a53287d6f888ab1a",
     "web/candidate-groups.mjs": "75a6a1f68bed9be66e89f15d212da326eca113a0c0e4bb09e80829cecb13368e",
-    "web/dictionary-client.mjs": "3196c46ae0bc0fc9a007fd117bea473ce455008588a766218840a4ef0683eed4",
+    "web/dictionary-client.mjs": "9ef3a1ed1592f1f585bcaed5d1f0e9c751822ba24b3c43ab7806c777944844ca",
     "web/input/transform-kana.mjs": "1c579a438d1bf20b12f904034ed1ff316d3c4ccb9ebae2e5271bfd18d7cfd34c",
     "web/meaning-equivalences.mjs": "c61da263799b244ae2491d0b2485c6ad40dd8f98309ea6a9e09a8bb0a2fc113e",
+    "web/reviewed-classifications.mjs": "d3cb311ca367b0c02d0151ae492018f1cdc5bc787fe9507ec8683f4ed5ae74af",
     "web/search-controller.mjs": "48caa6b6c7d0375dbfc9297a366ea24cb9efcc8a7b4a517d691beb414a4d1e7c",
     "web/styles.css": "12cc66f46a13260d3c41813bb96535b879f650004cc05e881676bcf30bc06117",
     "web/ui/battle-feedback.mjs": "f6bd959fe66d700320f026ad4fc8e74243f0fd262ae9284ecff9512547b0737c",
-    "web/ui/battle-view.mjs": "5e3e0a34200ece14b1c1431579ece0cca320a99fe424f4f54c90ea82c91f9b08",
+    "web/ui/battle-view.mjs": "bd8c5f1c5586b5f23855c0f2cb923079010540e9b65fc27618b009e166835e77",
     "web/ui/candidate-summary.mjs": "7ae377ed7001709f595b74808bf3ae0f061f64831c748c9b9df480474544e43c"
   },
   "dictionarySha256": "1159e6dc0a68e56224a6c0e39afe62c34bc5d6c09c559abe3d65944f6a18e971",
@@ -828,28 +830,28 @@
     "v1-8e50511dc3c936bd",
     "v1-f667664edefe998d"
   ],
-  "zipSha256": "5f3652394e302f7b09c0aec7ea6d22d97d5a009ec0d3969b6acf1e3f68ba8b23",
-  "zipBytes": 26714758,
+  "zipSha256": "bbb60937bb056182ed99cfeb50e75d0650c7e7a940fc59476a59079899759d22",
+  "zipBytes": 26717531,
   "zipParts": [
     {
       "path": "site.zip.part001",
       "bytes": 8388608,
-      "sha256": "4c5ca468f1a76282b5f387083ff371ae6077de75d26283d88b4258b64a4126e7"
+      "sha256": "2e996c35b7f1946527bbbcc6cfb235cfa6f04135593cce0c5a99138c45742cc3"
     },
     {
       "path": "site.zip.part002",
       "bytes": 8388608,
-      "sha256": "eb224b643ef505cd5ecaf24721b667232f9d7349c7649775d44c01c5631cc010"
+      "sha256": "e4e66f33ce80824c1af60c42c27409d858b07e04dc8e1097322d3bff4eade6b4"
     },
     {
       "path": "site.zip.part003",
       "bytes": 8388608,
-      "sha256": "f8424ae8d7a01a8e07180c695d9945a8e4d5aec5dabbd5a30f07b5cf1bbdfb51"
+      "sha256": "366ad9cd1e90797f9469d56384d48797ccc982c11d58a2a293356b02433dafbb"
     },
     {
       "path": "site.zip.part004",
-      "bytes": 1548934,
-      "sha256": "44edee21ade69de57e79b51b4f7814eb5bac74f95a2d5145bdf0165d55390e2e"
+      "bytes": 1551707,
+      "sha256": "c4b1ff25263245eb37243a683d2ba039f9d64a462b08a3dad149f700bbb0c104"
     }
   ]
 }

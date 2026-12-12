@@ -1,6 +1,6 @@
 import { KANA, createGame } from './battle-rules.mjs?v=20261006-maintainability1';
-import { createBattleController } from './battle-controller.mjs?v=20261006-maintainability1';
-import { createBattleView } from './ui/battle-view.mjs?v=20261007-gojuon1';
+import { createBattleController } from './battle-controller.mjs?v=20261212-review1';
+import { createBattleView } from './ui/battle-view.mjs?v=20261212-review1';
 import {
   animateInput,
   preserveInteraction,
@@ -52,6 +52,10 @@ export function mountBattleApp(
   function receive(next) {
     const previous = state;
     state = next;
+    if (previous?.game.turn !== next.game.turn) {
+      opponentOpen = false;
+      resignOpen = false;
+    }
     const entered =
       previous?.game.phase === 'typing' &&
       next.game.phase === 'typing' &&
@@ -72,7 +76,7 @@ export function mountBattleApp(
         opponentOpen,
         resignOpen,
         onOpponentOpen: (open) => {
-          opponentOpen = open;
+          if (state?.game.turn === next.game.turn) opponentOpen = open;
         },
         onMatchState,
       });
@@ -89,8 +93,6 @@ export function mountBattleApp(
   function start() {
     const starts = KANA.filter((c) => !['ん', 'を', 'ぢ', 'づ'].includes(c));
     const choose = (n) => Math.min(n - 1, Math.max(0, Math.floor(random() * n)));
-    opponentOpen = false;
-    resignOpen = false;
     onMatchState(true);
     controller = createBattleController({
       game: createGame({ ...settings, firstPlayer: 0, start: starts[choose(starts.length)] }),

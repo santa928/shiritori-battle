@@ -23,9 +23,9 @@ function fixture(search = async (r) => good(r), settings = {}) {
     get state() {
       return state;
     },
-    advance: (ms) => {
+    advance: (ms, tick = true) => {
       time += ms;
-      c.tick();
+      if (tick) c.tick();
     },
   };
 }
@@ -140,6 +140,20 @@ test('zero deadline fails before sending; just-before-zero accepted request gets
   await g.c.submit();
   assert.equal(g.state.game.phase, 'success');
 });
+test('resigning between ticks respects the exact deadline', () => {
+  for (const [elapsed, reason] of [
+    [30000, 'timeout'],
+    [29999, 'resigned'],
+  ]) {
+    const f = fixture();
+    f.c.ready();
+    f.advance(elapsed, false);
+    f.c.resign();
+    assert.equal(f.state.game.reason, reason);
+    assert.equal(f.state.remainingMs, 30000 - elapsed);
+    assert.equal(f.state.game.winner, 1);
+  }
+});
 test('editing is provisional, rejects duplicate resource, supports delete and variant recompute', () => {
   const f = fixture();
   f.c.ready();
@@ -239,4 +253,33 @@ test('long-mark words hand over the preceding kana in both modes without changin
       assert.equal(f.state.draft, next);
       assert.equal(f.state.game.turn, 1);
     }
+});
+
+test('rejections explain the shared reason and resume the original clock without spending kana', async () => {
+  const verb = { reasons: ['part-of-speech'] };
+  const name = { labels: ['person'], reasons: ['excluded-label'] };
+  for (const [result, feedback] of [
+    [{ status: 'pending', review: [{ reason: 'ambiguous-reading' }] }, 'pending-reading'],
+    [
+      { status: 'pending', candidates: [{ labels: ['classification-conflict'] }] },
+      'pending-classification',
+    ],
+    [{ status: 'ineligible', candidates: [name] }, 'person'],
+    [{ status: 'ineligible', candidates: [verb] }, 'part-of-speech'],
+    [{ status: 'ineligible', candidates: [verb, name] }, 'ineligible'],
+  ]) {
+    const f = fixture(async (reading) => ({ reading, ...result }));
+    f.c.ready();
+    f.c.edit('かえ');
+    f.advance(3500);
+    await f.c.submit();
+    assert.equal(f.state.feedback, feedback);
+    assert.equal(f.state.game.phase, 'typing');
+    assert.equal(f.state.game.history.length, 0);
+    assert.equal(f.state.game.pools[0].length, 46);
+    f.advance(1000);
+    assert.equal(f.state.remainingMs, 25500);
+    f.c.edit('か');
+    assert.equal(f.state.feedback, '');
+  }
 });

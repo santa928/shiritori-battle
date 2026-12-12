@@ -13,6 +13,8 @@
 | `web/battle-rules.mjs` | ゲーム設定、入力検査、文字消費と確定。「辞書にあるか」の通信はしない |
 | `web/app.mjs`、`web/search-controller.mjs` | 辞書のフォーム・IME・結果描画と、最新検索のみを通知する制御 |
 | `web/dictionary-client.mjs` | manifest・区画の遅延取得、ハッシュ/サイズ/版/参照先の検証、再試行時の再検証 |
+| `web/reviewed-classifications.mjs` | [分類を再確認した語義](pending-review.md)を検証済み区画のハッシュと照合し、共通の辞書ポリシーで再判定 |
+| `scripts/audit-pending.mjs` | 展開済みの現行辞書から保留候補の件数・分類判定と次の精査候補を出力 |
 | `web/candidate-groups.mjs`、`web/ui/candidate-summary.mjs` | 出典照合による表示カード集約と成功表示の最大2件。ゲーム採否は変更しない |
 | `web/meaning-equivalences.mjs`、fixtures、JSON | 固定の照合済みデータ・テストデータ。サイズだけで分割や再生成をしない |
 | `dictionary.mjs`、`reading-bucket.mjs` | 既存の辞書採否・読み索引・区画選択。固定辞書再利用時はバイト一致が必要 |
@@ -31,6 +33,7 @@ flowchart TD
   Control --> Client[dictionary-client]
   Rules --> Dictionary[dictionary]
   Client --> Dictionary
+  Client --> Review[語義別の分類確認] --> Dictionary
   UI --> Rules
   UI --> Groups[candidate-groups]
   Groups --> Fixed[固定の意味対応表]

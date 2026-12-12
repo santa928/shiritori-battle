@@ -28,6 +28,7 @@
     "web/candidate-groups.mjs",
     "web/meaning-equivalences.mjs",
     "web/dictionary-client.mjs",
+    "web/reviewed-classifications.mjs",
     "web/styles.css"
   ],
   "staticArtifacts": [".nojekyll", "ATTRIBUTION.txt", "build-info.json", "index.html"]
